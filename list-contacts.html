@@ -1,0 +1,37 @@
+{% fetchxml contacts %}
+<entity name="contact">
+  <attribute name="name" />
+  <attribute name="emailaddress1" />
+  <attribute name="telephone1" />
+  <attribute name="companyname" />
+</entity>
+{% endfetchxml %}
+{% assign contacts = contacts.results.entities %}
+<div class="contacts-container">
+  <h2>All Contacts</h2>
+
+  {% if contacts.size > 0 %}
+  <table class="contacts-table">
+    <thead>
+      <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Company</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for contact in contacts %}
+      <tr>
+        <td>{{ contact.name }}</td>
+        <td>{{ contact.emailaddress1 }}</td>
+        <td>{{ contact.telephone1 }}</td>
+        <td>{{ contact.companyname }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No contacts found.</p>
+  {% endif %}
+</div>

@@ -1,0 +1,35 @@
+{% fetchxml cases %}
+<fetch>
+  <entity name="incident">
+    <attribute name="title" />
+    <attribute name="ticketnumber" />
+    <attribute name="createdon" />
+
+    <filter>
+      <condition attribute="customerid" operator="eq" value="{{ user.id }}" />
+    </filter>
+
+    <order attribute="createdon" descending="true" />
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+<h2>My Support Cases</h2>
+
+{% if cases.results.entities.size > 0 %}
+<table>
+  <tr>
+    <th>Ticket</th>
+    <th>Title</th>
+  </tr>
+
+  {% for case in cases.results.entities %}
+  <tr>
+    <td>{{ case.ticketnumber }}</td>
+    <td>{{ case.title }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No support cases found.</p>
+{% endif %}

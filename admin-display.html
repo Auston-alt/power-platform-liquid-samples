@@ -1,0 +1,13 @@
+{% if user %}
+<h1>{{user.name}}</h1>
+{% if user.roles.contains 'Administrator' %}
+<div class="admin-section">
+  <div class="admin-panel">
+    <h2>Administration</h2>
+    <a href="/admin/accounts"> Manage Accounts </a>
+  </div>
+</div>
+{% endif %}
+{% else %}
+<p>You are not logged in.</p>
+{% endif %}
